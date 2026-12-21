@@ -1,0 +1,8 @@
+name = "find-your-vibe"
+compatibility_date = "2025-06-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "find-your-vibe"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
