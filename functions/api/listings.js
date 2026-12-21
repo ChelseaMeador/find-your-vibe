@@ -1,11 +1,13 @@
 import { json, currentUser, isAdmin, clean, VIBES, SIZES } from "../_lib/util.js";
 
 const out = r => ({ id: r.user_id, handle: r.handle, avatar: r.avatar, size: r.size,
-  vibes: JSON.parse(r.vibes), games: JSON.parse(r.games), schedule: r.schedule, about: r.about, updatedAt: r.updated_at });
+  vibes: JSON.parse(r.vibes), games: JSON.parse(r.games), schedule: r.schedule, about: r.about, updatedAt: r.updated_at,
+  rating: r.avg_rating ? Math.round(r.avg_rating * 10) / 10 : null, reviews: r.review_count || 0 });
 
 // Everyone can browse.
 export async function onRequestGet({ env }) {
-  const { results } = await env.DB.prepare("SELECT * FROM listings ORDER BY updated_at DESC LIMIT 1000").all();
+  const { results } = await env.DB.prepare(`SELECT l.*, AVG(r.rating) AS avg_rating, COUNT(r.rating) AS review_count
+    FROM listings l LEFT JOIN reviews r ON r.streamer_id = l.user_id GROUP BY l.user_id ORDER BY l.updated_at DESC LIMIT 1000`).all();
   return json({ listings: results.map(out) });
 }
 
@@ -33,5 +35,6 @@ export async function onRequestDelete({ env, request }) {
   const id = new URL(request.url).searchParams.get("id") || user.user_id;
   if (id !== user.user_id && !isAdmin(env, user)) return json({ error: "You can only remove your own listing." }, 403);
   await env.DB.prepare("DELETE FROM listings WHERE user_id = ?").bind(id).run();
+  await env.DB.prepare("DELETE FROM reviews WHERE streamer_id = ?").bind(id).run();
   return json({ ok: true });
 }

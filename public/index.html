@@ -79,6 +79,26 @@ legend{font-weight:700;font-size:15px;margin-bottom:6px}
 .foot{color:var(--mute);font-size:14px}.foot a{color:var(--ink)}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .err{background:#4a1230;border:2px solid #ff8fa3;border-radius:14px;padding:10px 14px;margin-bottom:16px}
+.livebadge{display:inline-flex;align-items:center;gap:6px;background:#ff2d55;color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;border-radius:6px;padding:3px 8px}
+.livebadge::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.offbadge{display:inline-flex;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.livetitle{font-size:14px;color:var(--ink);background:var(--panel2);border-radius:10px;padding:8px 10px}
+.card.islive{border-color:#ff2d55}
+.ratebtn{background:none;border:0;padding:0;min-height:32px;color:#ffd23d;font-weight:800;font-size:15px;cursor:pointer;text-align:left}
+.ratebtn span{color:var(--mute);font-weight:600}
+.revs{border-top:2px solid var(--line);padding-top:10px;display:grid;gap:10px}
+.rev{background:var(--panel2);border-radius:12px;padding:10px 12px;font-size:14px}
+.rev .rh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.rev .st{color:#ffd23d}
+.rev p{margin:4px 0 0;overflow-wrap:anywhere}
+.rev .ra{display:flex;gap:10px;margin-top:6px}
+.rev .ra button{background:none;border:0;color:var(--mute);font-size:13px;min-height:28px;padding:0;text-decoration:underline;cursor:pointer}
+.starpick{display:flex;gap:4px}
+.starpick button{background:none;border:0;font-size:28px;line-height:1;color:#5a4680;min-height:44px;padding:0 2px;cursor:pointer}
+.starpick button.on{color:#ffd23d}
+.revform{display:grid;gap:8px}
+.revform textarea{min-height:64px}
+.chip.livechip[aria-pressed=true]{background:#ff2d55;border-color:#ff2d55}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}}
 </style>
 </head><body>
@@ -86,18 +106,19 @@ legend{font-weight:700;font-size:15px;margin-bottom:6px}
   <div class="top-nav"><div class="brand">Find Your <b>Vibe</b></div><div id="authbox"></div></div>
   <div id="err" class="err" hidden></div>
   <h1>Find a small Kick streamer that matches your vibe</h1>
-  <p>Big channels get all the spotlight. This is where small streamers get found. Pick the vibes you're in the mood for, then go say hi in chat.</p>
+  <p>Big channels get all the spotlight. This is where small streamers get found. Pick the vibes you're in the mood for, see who's live right now, then go say hi in chat.</p>
   <div class="tools">
     <input id="q" type="search" placeholder="Search a game or streamer" aria-label="Search a game or streamer">
     <button class="go" id="rand" type="button">Surprise me</button>
     <button class="ghost" id="clear" type="button">Clear vibes</button>
+    <button class="chip livechip" id="liveonly" type="button" aria-pressed="false">● Live now only</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Filter by vibe"></div>
 </div></section>
 
 <section class="band raid"><div class="wrap rgrid">
   <div><h2>Raid roulette</h2>
-  <p class="lead">Ending your stream? Let the directory pick a small streamer to raid. It uses the vibes you picked above, or anyone if you picked none.</p>
+  <p class="lead">Ending your stream? Let the directory pick a small streamer to raid. It picks someone who's live right now, using the vibes you picked above.</p>
   <button class="go" id="raidbtn" type="button">Pick who I raid</button></div>
   <div id="raidout" class="raidbox" aria-live="polite"><p class="meta">Your pick shows up here.</p></div>
 </div></section>

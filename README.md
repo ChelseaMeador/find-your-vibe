@@ -1,6 +1,6 @@
 # Find Your Vibe
 
-A free directory where small Kick streamers list their vibe (chill, lurk-friendly, low-talk…) and viewers find someone new to watch. Streamers **sign in with Kick**, which proves the channel is theirs. Includes **Raid roulette** to pick a small streamer to raid.
+A free directory where small Kick streamers list their vibe (chill, lurk-friendly, low-talk…) and viewers find someone new to watch. Streamers **sign in with Kick**, which proves the channel is theirs. Cards show who's **live right now**, viewers can leave **star ratings and reviews**, and **Raid roulette** picks a live small streamer to raid.
 
 Made by ITPanda.
 
@@ -8,7 +8,7 @@ Made by ITPanda.
 
 - `public/` – the website (HTML, CSS, JavaScript)
 - `functions/auth/` – "Sign in with Kick" (OAuth 2.1 + PKCE). We never see passwords and only read the Kick username and profile picture.
-- `functions/api/` – listings (browse, add/update your own, remove), report button
+- `functions/api/` – listings, live status (Kick livestreams API, cached 60s), reviews and ratings, report button
 - `schema.sql` – the database tables (Cloudflare D1)
 - Hosting: Cloudflare Pages (free), with Pages Functions and a D1 database
 
@@ -16,7 +16,7 @@ Made by ITPanda.
 
 ### 1. Put the code on GitHub
 1. Make a free account at github.com.
-2. Create a new repository called `find-your-vibe` and upload everything in this folder.
+2. Create a new repository called `find-your-vibe` and upload everything **inside** this folder.
 
 ### 2. Create the Cloudflare site
 1. Make a free account at dash.cloudflare.com.
@@ -26,7 +26,7 @@ Made by ITPanda.
 
 ### 3. Create the database
 1. **Storage & Databases → D1 → Create** a database named `find-your-vibe`.
-2. Open it → **Console**, paste everything from `schema.sql`, run it.
+2. Open it → **Console**, paste the SQL from `schema.sql` and run it (one statement at a time works too).
 3. In your Pages project: **Settings → Bindings → Add → D1 database**. Variable name `DB`, pick `find-your-vibe`.
 
 ### 4. Create the Kick app
@@ -47,6 +47,5 @@ Then **Deployments → Retry deployment** so it picks them up.
 Open your site, click **Sign in with Kick**, approve, add your listing. 🎉
 
 ## Ideas for later
-- Show who's **live right now** (Kick livestream API) so Raid roulette only picks live streamers
 - A custom domain (like findyourvibe.gg)
 - Report review page for the admin
