@@ -1,6 +1,6 @@
 # Find Your Vibe
 
-A free directory where small Kick streamers list their vibe (chill, lurk-friendly, low-talk…) and viewers find someone new to watch. Streamers **sign in with Kick**, which proves the channel is theirs. Cards show who's **live right now**, viewers can leave **star ratings and reviews**, and **Raid roulette** picks a live small streamer to raid.
+A free directory where small Kick streamers list their vibe (chill, lurk-friendly, low-talk…) and viewers find someone new to watch. Streamers **sign in with Kick**, which proves the channel is theirs. Cards show who's **live right now**, people can **rate and review the site**, and **Raid roulette** picks a live small streamer to raid.
 
 Made by ITPanda.
 
@@ -8,7 +8,7 @@ Made by ITPanda.
 
 - `public/` – the website (HTML, CSS, JavaScript)
 - `functions/auth/` – "Sign in with Kick" (OAuth 2.1 + PKCE). We never see passwords and only read the Kick username and profile picture.
-- `functions/api/` – listings, live status (Kick livestreams API, cached 60s), reviews and ratings, report button
+- `functions/api/` – listings, live status (Kick livestreams API, cached 60s), site reviews and ratings, report button
 - `schema.sql` – the database tables (Cloudflare D1)
 - Hosting: Cloudflare Pages (free), with Pages Functions and a D1 database
 
